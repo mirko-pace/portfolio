@@ -1,9 +1,14 @@
-## Mirko's portfolio
+# Mirko's portfolio
 
-## How I run experiments in EVCS using Augmented Synthetic Controls:
+### How I run experiments in EVCS using Augmented Synthetic Controls:
 with a lot of R code you can use to kickstart your geo-testing program!
 
 https://mirko-pace.github.io/articles/evcs_acsm_experiments.html
+
+### I wrote an MCP server to improve my Claude-powered chatbot
+and I tell you why you should do it too:
+
+https://mirko-pace.github.io/articles/introducing_ocppossum.html
 
 ### How I generated content from the OpenStreepMap APIs:
 An example of Retrieval-Augmented Generation using Overpass, the OSM apis, LLama2 through Ollama and Langchain:
