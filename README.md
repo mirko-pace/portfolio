@@ -1,25 +1,38 @@
-# Mirko's portfolio
+# Mirko Pace
 
-### How I run experiments in EVCS using Augmented Synthetic Controls:
-with a lot of R code you can use to kickstart your geo-testing program!
+I'm a statistician turned data and revenue leader, with 15 years in EV charging and online travel (Expedia Group, Hotwire, Hotels.com). I work on pricing, experimentation and machine learning, and I still like to build things myself: mostly in R, Python and SQL, and lately with AI agents.
 
-https://mirko-pace.github.io/articles/evcs_acsm_experiments.html
+Here is some of what I've built and written.
 
-### I wrote an MCP server to improve my Claude-powered chatbot
-and I tell you why you should do it too:
+## jitprompt: just-in-time instructions for AI agents
 
-https://mirko-pace.github.io/articles/introducing_ocppossum.html
+The more tasks you give an agent, the longer its instructions get: policies, business logic, product rules, "never do X unless Y". You know the drill. At some point one rule is followed perfectly and the next is forgotten.
 
-### How I generated content from the OpenStreepMap APIs:
-An example of Retrieval-Augmented Generation using Overpass, the OSM apis, LLama2 through Ollama and Langchain:
+[jitprompt](https://jitprompt.com) indexes your docs and skills as they are, and serves the agent only the sections each turn needs, over MCP. I'm the founder and builder.
 
-https://github.com/mirko-pace/chargedrop-tools
+I also wanted numbers, so I planted 23 business rules in a 300K-token knowledge base and ran the same agent through it three ways:
 
-### Advanced Regression with XGBoost
-I used the data from the House Price Prediction contest on Kaggle to brush off my regression and prediction skills using XGBoost. I'm at the moment around the middle of the scoreboard so... more to come for sure!
+| | Full prompt | RAG | jitprompt |
+|---|---|---|---|
+| Rules followed | 50% | 67% | **85%** |
+| Cost per conversation | $0.148 | $0.0093 | **$0.0086** |
 
-[Check this Jupyter Notebook](https://github.com/mirko-pace/portfolio/blob/main/Kaggle_HousePrices_AdvRegression-noLog.ipynb)
+Of course, results depend on the model: on DeepSeek V4 Flash, the full prompt followed more rules (92% vs 83% at 188K tokens), while jitprompt cost 2.6x less. Both write-ups are public, so feel free to poke holes in them:
 
+- [Prompt stuffing vs RAG vs jitprompt: 23 business rules, 300K tokens](https://jitprompt.com/blog/prompt-stuffing-vs-rag-vs-jitprompt/)
+- [Open-weight agents can read the whole manual. Here's what jitprompt still adds](https://jitprompt.com/blog/open-weight-agents-jitprompt/)
 
-### ... and of course, have a look at my resume! ;) 
-[I have 15 years of experience](https://github.com/mirko-pace/portfolio/blob/main/Giovanni_Mirko_Pace_Resume_Jul2026.pdf) in Product Analytics, Experimentation, promoting and executing strategies based on data-driven, trustworthy insights!
+## Writing from my day job at EVCS
+
+- **[Augmented synthetic control for field experiments in EV charging](https://mirko-pace.github.io/articles/evcs_acsm_experiments.html)**: how we test pricing changes on a handful of very different charging sites, when a classic A/B test isn't an option. With R code you can use to start your own geo-testing program.
+- **[How EVCS diagnoses charging sessions using AI](https://mirko-pace.github.io/articles/introducing_ocppossum.html)**: why I built my first MCP server, and why the logic that must be right every time belongs in code and not in the prompt.
+
+## Smaller projects
+
+- **[House prices with XGBoost](https://github.com/mirko-pace/portfolio/blob/main/Kaggle_HousePrices_AdvRegression-noLog.ipynb)** (Python notebook): the Kaggle regression problem from start to finish, with exploratory analysis, encoding, tuning and holdout evaluation.
+- **[Kraken intraday bot](https://github.com/mirko-pace/Kraken-Intraday-Bot)** (Python): a trading bot in about 200 lines. It pulls 1-minute market data, evaluates your rule or model, and places the orders on Kraken.
+- **[copythatcode](https://github.com/mirko-pace/copythatcode)** (JavaScript): a small Chrome extension that copies any code block with a click.
+
+## Get in touch
+
+I'm on [LinkedIn](https://www.linkedin.com/in/giovannipace).
